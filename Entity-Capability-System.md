@@ -72,3 +72,14 @@ MoonCapabilityHandler.register(testCapability);
 ```
 
 ## 3. Synchronizing a simple Capability
+Synchronizing the Capability is pretty easy but has be done every time you've changed some value. You need to get your `SimpleCapability` object from the `MoonCapabilityHandler` using the `MoonCapabilityHandler.find` Method. Then apply the new Capability object to the target using `SimpleCapability.sync()`
+. In our case this would look like that:
+
+```java
+e.getPlayer().getCapability(TestCapHolder.TEST_CAP).ifPresent(iTestCap -> {
+    iTestCap.setValue("New Value"); //Change Value
+    Optional<SimpleCapability<?>> simpleCapability = MoonCapabilityHandler.find(iTestCap.getClass()); //load simple Capability object
+    simpleCapability.ifPresent(capability -> capability.sync(iTestCap, e.getPlayer())); //apply new information
+});
+```
+BOOM!!!! You're Done 👍 
