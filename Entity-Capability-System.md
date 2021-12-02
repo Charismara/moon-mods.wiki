@@ -47,6 +47,9 @@ public class TestCap extends AbstractMoonCapability<ITestCap> implements ITestCa
     }
 }
 ```
-
+You might have noticed that the implementation has 3 additional Methods.
+The `getCurrentInstance()` Method will be used by Forge to load the Information from the given Object (for example from a Player).
+The `serializeNBT` and `deserializeNBT` Methods will be used to synchronize the Capability with the Clients. 
+We'll talk about that later.
 ## 2. Registering a simple Capability
 ## 3. Synchronizing a simple Capability
