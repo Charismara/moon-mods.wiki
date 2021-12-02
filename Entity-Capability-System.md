@@ -52,4 +52,22 @@ The `getCurrentInstance()` Method will be used by Forge to load the Information 
 The `serializeNBT` and `deserializeNBT` Methods will be used to synchronize the Capability with the Clients. 
 We'll talk about that later.
 ## 2. Registering a simple Capability
+To register a Capability to the Moon API and to Forge you need to create a class which will hold your Capability. 
+```java
+public class TestCapHolder {
+    public static final Capability<ITestCap> TEST_CAP = CapabilityManager.get(new CapabilityToken<>() {});
+}
+```
+Then just need to create a `SimpleCapability` object using the `SimpleCapability.of()` Method and register it using `MoonCapabilityHandler.register()`. **This has to be done in the Mod Constructor!** 
+```java
+SimpleCapability<TestCap> testCapability = SimpleCapability.of(new ResourceLocation(MOD_ID, "stages"),
+            CapabilityType.ENTITY,
+            AttachmentPredicate.builder().canAttachToEntity(entity -> entity instanceof Player).build(),
+            () -> new TestCap(() -> TestCapHolder.TEST_CAP),
+            ITestCap.class,
+            () -> TestCapHolder.TEST_CAP);
+
+MoonCapabilityHandler.register(testCapability);
+```
+
 ## 3. Synchronizing a simple Capability
