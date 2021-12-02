@@ -60,7 +60,7 @@ public class TestCapHolder {
 ```
 Then just need to create a `SimpleCapability` object using the `SimpleCapability.of()` Method and register it using `MoonCapabilityHandler.register()`. **This has to be done in the Mod Constructor!** 
 ```java
-SimpleCapability<TestCap> testCapability = SimpleCapability.of(new ResourceLocation(MOD_ID, "stages"),
+SimpleCapability<TestCap> testCapability = SimpleCapability.of(new ResourceLocation(MOD_ID, "test"),
             CapabilityType.ENTITY,
             AttachmentPredicate.builder().canAttachToEntity(entity -> entity instanceof Player).build(),
             () -> new TestCap(() -> TestCapHolder.TEST_CAP),
